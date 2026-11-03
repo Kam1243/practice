@@ -16,7 +16,7 @@ class InvitationController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        // $this->middleware('auth');
     }
 
     // Show create form and list pending invites
@@ -79,7 +79,6 @@ class InvitationController extends Controller
         if ($inv->accepted_at) {
             abort(400,'Already accepted');
         }
-
         return view('invitations.accept', compact('inv'));
     }
 

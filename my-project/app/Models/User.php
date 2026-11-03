@@ -45,6 +45,11 @@ class User extends Authenticatable
     {
         return $this->role && strcasecmp($this->role->name, $name) === 0;
     }
+      public function hasAdminCreated($name)
+    {
+        return $this->role && strcasecmp($this->role->name, $name) === 0;
+    }
+
 
     public function isSuperAdmin()
     {
@@ -55,6 +60,14 @@ class User extends Authenticatable
     {
         return $this->hasRole('Admin');
     }
+
+      public function isAdminCreated()
+    {
+        return $this->hasAdminCreated('Admin');
+    }
+
+
+
 
     public function isMember()
     {

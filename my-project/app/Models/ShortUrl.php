@@ -9,7 +9,7 @@ class ShortUrl extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['original_url','short_code','user_id','company_id'];
+    protected $fillable = ['original_url','short_code','user_id','company_id','number_clicked'];
 
     public function user()
     {
@@ -38,4 +38,13 @@ class ShortUrl extends Model
 
         return $query->whereRaw('0 = 1');
     }
+
+//    public function adminUser()
+//    {
+//     return $this->hasMany(User::class,'id')
+//     ->where('role_id',2);
+//    }
+
+
+
 }

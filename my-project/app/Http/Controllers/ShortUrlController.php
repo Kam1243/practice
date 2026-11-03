@@ -17,7 +17,18 @@ class ShortUrlController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $urls = ShortUrl::visibleTo($user)->with(['user','company'])->orderBy('created_at','desc')->get();
+        $urls = ShortUrl::visibleTo($user)->with(['user','company'])->orderBy('created_at','desc');
+
+
+   if($user->isAdmin())
+        {
+ $urls->whereHas('user',function ($q)
+ {
+    $q->where('role_id',2);
+ });
+        }
+$urls->get();
+
         return view('urls.index', compact('urls'));
     }
 
